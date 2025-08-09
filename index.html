@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta de Amor - Angel Gabriel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Georgia', serif;
+            position: relative;
+        }
+
+        /* Fondo animado romántico */
+        .romantic-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 300% 300%;
+            animation: romanticGradient 10s ease infinite;
+            z-index: -3;
+        }
+
+        @keyframes romanticGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Corazones flotantes de fondo */
+        .hearts-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 1.5rem;
+            color: rgba(255, 182, 193, 0.6);
+            animation: heartFloat 8s ease-in-out infinite;
+        }
+
+        .floating-heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .floating-heart:nth-child(2) { left: 20%; animation-delay: -2s; }
+        .floating-heart:nth-child(3) { left: 30%; animation-delay: -4s; }
+        .floating-heart:nth-child(4) { left: 40%; animation-delay: -6s; }
+        .floating-heart:nth-child(5) { left: 50%; animation-delay: -1s; }
+        .floating-heart:nth-child(6) { left: 60%; animation-delay: -3s; }
+        .floating-heart:nth-child(7) { left: 70%; animation-delay: -5s; }
+        .floating-heart:nth-child(8) { left: 80%; animation-delay: -7s; }
+        .floating-heart:nth-child(9) { left: 90%; animation-delay: -2.5s; }
+
+        @keyframes heartFloat {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10%, 90% {
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(-20vh) rotate(180deg) scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Contenedor principal */
+        .main-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Carta de amor */
+        .love-letter {
+            background: linear-gradient(145deg, #ffffff, #fef7f7);
+            padding: 60px 50px;
+            border-radius: 25px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            animation: letterAppear 1.5s ease-out;
+            border: 3px solid #ffb6c1;
+        }
+
+        @keyframes letterAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Decoración de esquinas */
+        .love-letter::before {
+            content: '💕';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            font-size: 2rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .love-letter::after {
+            content: '💖';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 2rem;
+            animation: pulse 2s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Título principal */
+        .letter-title {
+            font-size: 3rem;
+            color: #8b1538;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 2px 2px 4px rgba(139, 21, 56, 0.3); }
+            50% { text-shadow: 2px 2px 20px rgba(139, 21, 56, 0.6); }
+        }
+
+        /* Subtítulo */
+        .letter-subtitle {
+            font-size: 1.3rem;
+            color: #c94277;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        /* Contenido de la carta */
+        .letter-content {
+            color: #5d4e75;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        .letter-content p {
+            margin-bottom: 20px;
+            text-indent: 30px;
+        }
+
+        /* Firma */
+        .signature {
+            text-align: right;
+            margin-top: 40px;
+            margin-bottom: 30px;
+        }
+
+        .signature-name {
+            font-size: 1.8rem;
+            color: #8b1538;
+            font-weight: bold;
+            font-family: 'Brush Script MT', cursive;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .signature-line {
+            border-bottom: 2px solid #c94277;
+            width: 200px;
+            margin-left: auto;
+            margin-top: 10px;
+        }
+
+        /* Botón hacia el oso */
+        .bear-button {
+            background: linear-gradient(145deg, #ff6b9d, #ff1493);
+            color: white;
+            padding: 20px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(255, 20, 147, 0.3);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            animation: buttonFloat 3s ease-in-out infinite;
+        }
+
+        .bear-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(255, 20, 147, 0.4);
+            background: linear-gradient(145deg, #ff1493, #ff69b4);
+        }
+
+        .bear-button:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        @keyframes buttonFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Efectos de brillo */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: sparkleAnimation 2s ease-in-out infinite;
+        }
+
+        .sparkle1 { top: 20%; left: 10%; animation-delay: 0s; }
+        .sparkle2 { top: 30%; right: 15%; animation-delay: 0.5s; }
+        .sparkle3 { bottom: 25%; left: 20%; animation-delay: 1s; }
+        .sparkle4 { bottom: 35%; right: 10%; animation-delay: 1.5s; }
+
+        @keyframes sparkleAnimation {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .love-letter {
+                padding: 40px 30px;
+                margin: 10px;
+            }
+            
+            .letter-title {
+                font-size: 2.2rem;
+            }
+            
+            .letter-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .letter-content {
+                font-size: 1rem;
+            }
+            
+            .signature-name {
+                font-size: 1.5rem;
+            }
+            
+            .bear-button {
+                padding: 15px 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo romántico -->
+    <div class="romantic-background"></div>
+    
+    <!-- Corazones flotantes -->
+    <div class="hearts-container">
+        <div class="floating-heart">💕</div>
+        <div class="floating-heart">💖</div>
+        <div class="floating-heart">💗</div>
+        <div class="floating-heart">💘</div>
+        <div class="floating-heart">💝</div>
+        <div class="floating-heart">💞</div>
+        <div class="floating-heart">💟</div>
+        <div class="floating-heart">💌</div>
+        <div class="floating-heart">💕</div>
+    </div>
+
+    <div class="main-container">
+        <div class="love-letter">
+            <!-- Efectos de brillo -->
+            <div class="sparkle sparkle1"></div>
+            <div class="sparkle sparkle2"></div>
+            <div class="sparkle sparkle3"></div>
+            <div class="sparkle sparkle4"></div>
+            
+            <h1 class="letter-title">Carta de Amor 💕</h1>
+            <h2 class="letter-subtitle">Para la persona más especial de mi vida</h2>
+            
+            <div class="letter-content">
+                <p>Mi amor, cada día que pasa me doy cuenta de lo afortunado que soy de tenerte en mi vida. Eres la luz que ilumina mis días más oscuros y la razón por la que mi corazón late con tanta fuerza.</p>
+                
+                <p>Tus sonrisas son como rayos de sol que calientan mi alma, y tus ojos brillan con esa magia especial que solo tú posees. Cada momento a tu lado es un regalo que atesoro en lo más profundo de mi corazón.</p>
+                
+                <p>No hay palabras suficientes para expresar todo el amor que siento por ti, pero espero que este pequeño gesto pueda transmitir aunque sea una fracción de lo mucho que significas para mí.</p>
+                
+                <p>Eres mi presente perfecto, mi futuro soñado y la respuesta a todas mis oraciones. Te amo más allá de las estrellas, más profundo que los océanos y más fuerte que cualquier fuerza en este universo.</p>
+            </div>
+            
+            <div class="signature">
+                <div class="signature-name">Con todo mi amor,</div>
+                <div class="signature-name">Angel Gabriel Quispe Neciosup</div>
+                <div class="signature-line"></div>
+            </div>
+            
+            <a href="indexOso.html" class="bear-button">
+                🧸 Ver mi sorpresa especial para ti 💖
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Agregar más interactividad
+        document.addEventListener('DOMContentLoaded', function() {
+            // Efecto de escritura para el título
+            const title = document.querySelector('.letter-title');
+            const originalText = title.textContent;
+            title.textContent = '';
+            
+            let i = 0;
+            const typeWriter = setInterval(() => {
+                title.textContent += originalText.charAt(i);
+                i++;
+                if (i >= originalText.length) {
+                    clearInterval(typeWriter);
+                }
+            }, 100);
+            
+            // Crear corazones adicionales al hacer clic
+            document.addEventListener('click', function(e) {
+                if (e.target.tagName !== 'A') {
+                    createClickHeart(e.pageX, e.pageY);
+                }
+            });
+        });
+        
+        function createClickHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.innerHTML = '💕';
+            heart.style.position = 'absolute';
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            heart.style.fontSize = '1.5rem';
+            heart.style.pointerEvents = 'none';
+            heart.style.animation = 'clickHeartAnimation 1s ease-out forwards';
+            heart.style.zIndex = '1000';
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 1000);
+        }
+        
+        // Agregar CSS para la animación del corazón de clic
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes clickHeartAnimation {
+                0% {
+                    opacity: 1;
+                    transform: translate(-50%, -50%) scale(0);
+                }
+                50% {
+                    opacity: 1;
+                    transform: translate(-50%, -50%) scale(1.2);
+                }
+                100% {
+                    opacity: 0;
+                    transform: translate(-50%, -80px) scale(0.5);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

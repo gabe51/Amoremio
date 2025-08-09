@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Oso de Amor</title>
+    <style>
+        /* oso.css - Estilos integrados */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Fondo animado */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff6b9d, #ffc3a0, #ff9a9e, #fecfef);
+            background-size: 400% 400%;
+            animation: gradientMove 8s ease infinite;
+            z-index: -2;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hearts-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(255, 182, 193, 0.3) 2px, transparent 2px),
+                radial-gradient(circle at 80% 80%, rgba(255, 105, 180, 0.3) 2px, transparent 2px),
+                radial-gradient(circle at 40% 70%, rgba(255, 20, 147, 0.2) 1px, transparent 1px);
+            background-size: 50px 50px, 80px 80px, 30px 30px;
+            animation: heartsBg 20s linear infinite;
+        }
+
+        @keyframes heartsBg {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-50px, -50px); }
+        }
+
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        .heart1 {
+            left: 10%;
+            animation-delay: 0s;
+            animation-duration: 5s;
+        }
+
+        .heart2 {
+            left: 20%;
+            animation-delay: -1s;
+            animation-duration: 6s;
+        }
+
+        .heart3 {
+            left: 60%;
+            animation-delay: -2s;
+            animation-duration: 7s;
+        }
+
+        .heart4 {
+            left: 80%;
+            animation-delay: -3s;
+            animation-duration: 5.5s;
+        }
+
+        .heart5 {
+            left: 90%;
+            animation-delay: -4s;
+            animation-duration: 6.5s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10%, 90% {
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(-10vh) rotate(180deg) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Oso */
+        .bear {
+            position: relative;
+            animation: bearBounce 3s ease-in-out infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        @keyframes bearBounce {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+
+        /* Orejas */
+        .ear {
+            position: absolute;
+            width: 85px;
+            height: 85px;
+            background: #8B4513;
+            border-radius: 50%;
+            border: 4px solid #A0522D;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .ear::after {
+            content: '';
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            width: 45px;
+            height: 45px;
+            background: #DEB887;
+            border-radius: 50%;
+            border: 2px solid #CD853F;
+        }
+
+        .ear-left {
+            top: -45px;
+            left: -25px;
+            animation: earWiggle 2s ease-in-out infinite;
+        }
+
+        .ear-right {
+            top: -45px;
+            right: -25px;
+            animation: earWiggle 2s ease-in-out infinite reverse;
+        }
+
+        @keyframes earWiggle {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* Cabeza */
+        .head {
+            position: relative;
+            width: 210px;
+            height: 190px;
+            background: #D2691E;
+            border-radius: 50%;
+            border: 4px solid #A0522D;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+
+        /* Hocico */
+        .head::after {
+            content: '';
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 60px;
+            background: #DEB887;
+            border-radius: 50%;
+            border: 2px solid #A0522D;
+        }
+
+        /* Ojos corazón */
+        .eye {
+            position: absolute;
+            font-size: 2.5rem;
+            animation: eyeHeartbeat 1.5s ease-in-out infinite;
+        }
+
+        .eye-left {
+            top: 40px;
+            left: 40px;
+        }
+
+        .eye-right {
+            top: 40px;
+            right: 40px;
+        }
+
+        @keyframes eyeHeartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Nariz */
+        .nose {
+            position: absolute;
+            top: 95px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 18px;
+            height: 15px;
+            background: #000;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: noseSniff 2s ease-in-out infinite;
+            z-index: 10;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .nose::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+        }
+
+        @keyframes noseSniff {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.1); }
+        }
+
+        /* Boca */
+        .mouth {
+            position: absolute;
+            top: 115px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 45px;
+            height: 25px;
+            border: 3px solid #000;
+            border-top: none;
+            border-radius: 0 0 45px 45px;
+            background: #FF69B4;
+            z-index: 10;
+        }
+
+        .mouth::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 18px;
+            background: #000;
+        }
+
+        .mouth::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 25px;
+            height: 8px;
+            background: #FF1493;
+            border-radius: 50%;
+        }
+
+        /* Mejillas */
+        .cheek {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #FFB6C1;
+            border-radius: 50%;
+            animation: cheekBlush 2s ease-in-out infinite;
+        }
+
+        .cheek-left {
+            top: 70px;
+            left: 10px;
+        }
+
+        .cheek-right {
+            top: 70px;
+            right: 10px;
+        }
+
+        @keyframes cheekBlush {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* Cuerpo */
+        .body {
+            position: relative;
+            width: 160px;
+            height: 200px;
+            background: #D2691E;
+            border-radius: 50%;
+            border: 4px solid #A0522D;
+            margin-top: -15px;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Barriga del oso */
+        .body::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 120px;
+            background: #DEB887;
+            border-radius: 50%;
+            border: 2px solid #A0522D;
+        }
+
+        /* Brazos */
+        .arm {
+            position: absolute;
+            width: 55px;
+            height: 130px;
+            background: #D2691E;
+            border-radius: 30px;
+            border: 3px solid #A0522D;
+            animation: armSwing 2.5s ease-in-out infinite;
+            z-index: 5;
+        }
+
+        .arm::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 45px;
+            height: 45px;
+            background: #DEB887;
+            border-radius: 50%;
+            border: 2px solid #A0522D;
+        }
+
+        .arm-left {
+            top: 15px;
+            left: -45px;
+            transform-origin: top center;
+        }
+
+        .arm-right {
+            top: 15px;
+            right: -45px;
+            transform-origin: top center;
+            animation-direction: reverse;
+        }
+
+        @keyframes armSwing {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        /* Corazón interactivo */
+        .heart-button {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            z-index: 15;
+        }
+
+        .heart-shape {
+            font-size: 3.5rem;
+            animation: heartPulse 1s ease-in-out infinite;
+            transition: transform 0.3s ease;
+            filter: drop-shadow(0 0 10px rgba(255, 20, 147, 0.5));
+        }
+
+        .heart-button:hover .heart-shape {
+            transform: scale(1.3);
+            filter: drop-shadow(0 0 15px rgba(255, 20, 147, 0.8));
+        }
+
+        .pulse-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            border: 2px solid #FF1493;
+            border-radius: 50%;
+            animation: pulseRing 2s ease-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes pulseRing {
+            0% {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(2);
+                opacity: 0;
+            }
+        }
+
+        /* Patas */
+        .leg {
+            position: absolute;
+            width: 45px;
+            height: 70px;
+            background: #D2691E;
+            border-radius: 25px;
+            border: 3px solid #A0522D;
+            bottom: -35px;
+        }
+
+        .leg::after {
+            content: '';
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 55px;
+            height: 30px;
+            background: #8B4513;
+            border-radius: 50%;
+            border: 2px solid #A0522D;
+        }
+
+        /* Dedos de las patas */
+        .leg::before {
+            content: '• • •';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #654321;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            z-index: 2;
+        }
+
+        .leg-left {
+            left: 15px;
+        }
+
+        .leg-right {
+            right: 15px;
+        }
+
+        /* Mensaje de amor */
+        .love-message {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .love-message.show {
+            opacity: 1;
+        }
+
+        .message-content {
+            background: linear-gradient(135deg, #FFB6C1, #FFC0CB, #FFCCCB);
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            position: relative;
+            max-width: 500px;
+            margin: 20px;
+            border: 4px solid #FF69B4;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.3);
+            animation: messageAppear 0.5s ease-out;
+        }
+
+        @keyframes messageAppear {
+            0% {
+                transform: scale(0.5) rotate(-10deg);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .message-content h2 {
+            color: #8B008B;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .message-content p {
+            color: #8B008B;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #8B008B;
+            transition: transform 0.2s ease;
+        }
+
+        .close-btn:hover {
+            transform: scale(1.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .bear {
+                transform: scale(0.8);
+            }
+            
+            .message-content {
+                padding: 30px;
+                margin: 10px;
+            }
+            
+            .message-content h2 {
+                font-size: 1.5rem;
+            }
+            
+            .message-content p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background">
+        <div class="hearts-bg"></div>
+        <div class="floating-hearts">
+            <div class="heart heart1">💕</div>
+            <div class="heart heart2">💖</div>
+            <div class="heart heart3">💝</div>
+            <div class="heart heart4">💗</div>
+            <div class="heart heart5">💘</div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="bear">
+            <!-- Orejas -->
+            <div class="ear ear-left"></div>
+            <div class="ear ear-right"></div>
+            
+            <!-- Cabeza -->
+            <div class="head">
+                <!-- Ojos corazón -->
+                <div class="eye eye-left">❤️</div>
+                <div class="eye eye-right">❤️</div>
+                
+                <!-- Nariz -->
+                <div class="nose"></div>
+                
+                <!-- Boca -->
+                <div class="mouth"></div>
+                
+                <!-- Mejillas -->
+                <div class="cheek cheek-left"></div>
+                <div class="cheek cheek-right"></div>
+            </div>
+            
+            <!-- Cuerpo -->
+            <div class="body">
+                <!-- Brazos -->
+                <div class="arm arm-left"></div>
+                <div class="arm arm-right"></div>
+                
+                <!-- Corazón en las manos (clickeable) -->
+                <div class="heart-button" id="heartButton">
+                    <div class="heart-shape">💖</div>
+                    <div class="pulse-ring"></div>
+                </div>
+                
+                <!-- Patas -->
+                <div class="leg leg-left"></div>
+                <div class="leg leg-right"></div>
+            </div>
+        </div>
+        
+        <!-- Mensaje de amor -->
+        <div class="love-message" id="loveMessage">
+            <div class="message-content">
+                <h2>¡Para ti, mi amor! 💕</h2>
+                <p>Eres la razón de mi sonrisa cada día,<br>
+                   mi corazón late solo por ti.<br>
+                   Te amo más de lo que las palabras<br>
+                   pueden expresar. 💖</p>
+                <div class="close-btn" onclick="closeLoveMessage()">❌</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const heartButton = document.getElementById('heartButton');
+        const loveMessage = document.getElementById('loveMessage');
+        
+        heartButton.addEventListener('click', function() {
+            loveMessage.style.display = 'flex';
+            loveMessage.classList.add('show');
+        });
+        
+        function closeLoveMessage() {
+            loveMessage.classList.remove('show');
+            setTimeout(() => {
+                loveMessage.style.display = 'none';
+            }, 300);
+        }
+        
+        // Cerrar mensaje al hacer click fuera
+        loveMessage.addEventListener('click', function(e) {
+            if (e.target === loveMessage) {
+                closeLoveMessage();
+            }
+        });
+    </script>
+</body>
+</html>
